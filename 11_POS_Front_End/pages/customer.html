@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Management</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #5e67d3, #fdfdfd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #1b263b;
+            border-radius: 15px;
+            padding: 40px 50px;
+            width: 800px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+
+        h2 {
+            text-align: center;
+            color: #e0e1dd;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #415a77;
+            background: #0d1b2a;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        #saveBtn { background: #1f7a8c; }
+        #backBtn { background: #ff006e; }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #415a77;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        th {
+            background: #1b263b;
+            color: #ffffff;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #0d1b2a;
+            color: #e0e1dd;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            margin: 2px;
+        }
+
+        .updateBtn { background: #3a86ff; }
+        .deleteBtn { background: #ff006e; }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            color: #ffd166;
+        }
+
+        @media(max-width: 900px){
+            .container {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Customer Management</h2>
+
+    <div class="form-group">
+        <input type="text" id="cid" placeholder="Customer ID">
+    </div>
+    <div class="form-group">
+        <input type="text" id="name" placeholder="Customer Name">
+    </div>
+    <div class="form-group">
+        <input type="text" id="address" placeholder="Customer Address">
+    </div>
+
+    <div class="buttons">
+        <button id="saveBtn">Save Customer</button>
+        <button id="backBtn">Back to Dashboard</button>
+    </div>
+
+    <div id="message"></div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody id="customerTableBody"></tbody>
+    </table>
+
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="../js/customer.js"></script>
+
+<script>
+    // Back Button
+    $("#backBtn").click(function () {
+        window.location.href = "../index.html"; // Adjust if needed
+    });
+</script>
+
+</body>
+</html>
